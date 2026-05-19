@@ -1,0 +1,288 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Aroma</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Poppins',sans-serif;
+  display:flex;
+  justify-content:center;
+  background:#ffeaf4;
+}
+
+.container-box{
+  width:900px;
+  border-radius:25px;
+  margin:30px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,0.15);
+  background:white;
+}
+
+.section{display:none;}
+.active{display:block;}
+
+h1,h2{text-align:center;color:#d63384;}
+
+/* CARD */
+.card{
+  border:none;
+  border-radius:20px;
+  height:270px;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+.card img{
+  height:120px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+/* BUTTON */
+.btn-pink{
+  background:linear-gradient(135deg,#ff85c1,#ff4da6);
+  color:white;
+  border:none;
+  border-radius:30px;
+  padding:10px 25px;
+}
+
+/* + - */
+.pm-btn{
+  width:30px;
+  height:30px;
+  border:none;
+  border-radius:50%;
+  background:#ffe4ef;
+}
+.pm-btn:hover{background:#ffb6d9;}
+
+.qty{font-weight:bold;color:#d63384;}
+
+input,select,textarea{
+  border-radius:12px!important;
+  border:1px solid #ffd6e7!important;
+}
+
+.nav-btns{
+  display:flex;
+  justify-content:space-between;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+<div class="container-box">
+
+<!-- INTRO -->
+<div id="intro" class="section active">
+
+  <div style="
+    background:url('https://images.unsplash.com/photo-1585386959984-a41552231658?auto=format&fit=crop&w=1200&q=90') center/cover;
+    padding:110px 20px;
+    position:relative;
+    text-align:center;
+    color:white;
+  ">
+
+    <!-- overlay -->
+    <div style="
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.35);
+    "></div>
+
+    <div style="position:relative; z-index:2;">
+
+      <img src="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" width="90">
+
+      <h1 style="font-size:42px;">Dear Aroma</h1>
+
+      <p style="max-width:600px;margin:auto;">
+        Discover your signature scent with <b>Dear Aroma</b>.  
+        Elegant, timeless, and crafted to leave a lasting impression ✨
+      </p>
+
+      <br>
+      <button class="btn btn-pink" onclick="show('gender')">Explore</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- CATEGORY -->
+<div id="gender" class="section p-5 text-center">
+  <h2>Choose Your Collection</h2>
+  <button class="btn btn-pink m-2" onclick="show('women')">Women 🌸</button>
+  <button class="btn btn-dark m-2" onclick="show('men')">Men 🖤</button>
+
+  <div class="nav-btns">
+    <button class="btn btn-secondary" onclick="show('intro')">⬅ Back</button>
+  </div>
+</div>
+
+<!-- WOMEN -->
+<div id="women" class="section p-4">
+<h2>Women Collection 🌸</h2>
+<div id="womenProducts" class="row"></div>
+
+<div class="nav-btns">
+  <button class="btn btn-secondary" onclick="show('gender')">⬅ Back</button>
+  <button class="btn btn-pink" onclick="show('checkout')">Next ➡</button>
+</div>
+</div>
+
+<!-- MEN -->
+<div id="men" class="section p-4">
+<h2>Men Collection 🖤</h2>
+<div id="menProducts" class="row"></div>
+
+<div class="nav-btns">
+  <button class="btn btn-secondary" onclick="show('gender')">⬅ Back</button>
+  <button class="btn btn-pink" onclick="show('checkout')">Next ➡</button>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="section p-4">
+<h2>Checkout</h2>
+
+<input class="form-control mb-2" placeholder="Your Name">
+<input type="date" class="form-control mb-2">
+
+<select id="delivery" class="form-control mb-2" onchange="toggleAddress()">
+<option value="pickup">Pick up</option>
+<option value="delivery">Delivery</option>
+</select>
+
+<textarea id="address" class="form-control mb-2" placeholder="Address" style="display:none"></textarea>
+
+<h5>Total: <span id="total">Rp 0</span></h5>
+
+<div class="nav-btns">
+  <button class="btn btn-secondary" onclick="show('women')">⬅ Back</button>
+  <button class="btn btn-pink" onclick="finish()">Finish ➡</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="section p-4 text-center">
+<h2>Order Summary</h2>
+<p id="summary"></p>
+
+<div class="nav-btns">
+  <button class="btn btn-secondary" onclick="show('intro')">⬅ Home</button>
+  <button class="btn btn-pink" onclick="alert('Order success 💖')">Confirm</button>
+</div>
+</div>
+
+</div>
+
+<script>
+function show(id){
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+const products=[
+  {n:"Rose Bloom",p:250000,g:"women",img:"https://images.unsplash.com/photo-1587017539504-67cfbddac569"},
+  {n:"Velvet Rose",p:320000,g:"women",img:"https://images.unsplash.com/photo-1596462502278-27bfdc403348"},
+  {n:"Pink Desire",p:300000,g:"women",img:"https://images.unsplash.com/photo-1594035910387-fea47794261f"},
+  {n:"Sweet Vanilla",p:270000,g:"women",img:"https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb"},
+  {n:"Floral Kiss",p:310000,g:"women",img:"https://images.unsplash.com/photo-1601049676869-702ea24cfd58"},
+
+  {n:"Midnight Noir",p:400000,g:"men",img:"https://images.unsplash.com/photo-1541643600914-78b084683601"},
+  {n:"Ocean Power",p:300000,g:"men",img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108"},
+  {n:"Woody Musk",p:350000,g:"men",img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539"},
+  {n:"Dark Amber",p:380000,g:"men",img:"https://images.unsplash.com/photo-1615634260167-c8cdede054de"},
+  {n:"Royal Oud",p:420000,g:"men",img:"https://images.unsplash.com/photo-1594035910387-fea47794261f"}
+];
+
+const w=document.getElementById("womenProducts");
+const m=document.getElementById("menProducts");
+
+products.forEach(p=>{
+let card=`
+<div class="col-6 col-md-4 mb-3">
+<div class="card text-center">
+
+<img src="${p.img}?auto=format&fit=crop&w=400&q=90"
+onerror="this.src='https://via.placeholder.com/150?text=Perfume'">
+
+<div>${p.n}</div>
+<div>Rp ${p.p}</div>
+
+<div class="d-flex justify-content-center gap-2">
+<button class="pm-btn" onclick="minus(this)">-</button>
+<span class="qty">0</span>
+<button class="pm-btn" onclick="plus(this)">+</button>
+</div>
+
+</div></div>
+`;
+
+if(p.g=="women") w.innerHTML+=card;
+else m.innerHTML+=card;
+});
+
+function plus(btn){
+let q=btn.parentElement.querySelector(".qty");
+if(totalItem()>=5){alert("Max 5 item");return;}
+q.innerText=parseInt(q.innerText)+1;
+calc();
+}
+
+function minus(btn){
+let q=btn.parentElement.querySelector(".qty");
+let v=parseInt(q.innerText);
+if(v>0) q.innerText=v-1;
+calc();
+}
+
+function totalItem(){
+let t=0;
+document.querySelectorAll(".qty").forEach(q=>t+=parseInt(q.innerText));
+return t;
+}
+
+function calc(){
+let total=0;
+document.querySelectorAll(".card").forEach(c=>{
+let q=parseInt(c.querySelector(".qty").innerText);
+let p=parseInt(c.children[2].innerText.replace("Rp ",""));
+total+=q*p;
+});
+document.getElementById("total").innerText="Rp "+total;
+}
+
+function toggleAddress(){
+document.getElementById("address").style.display=
+(document.getElementById("delivery").value=="delivery")?"block":"none";
+}
+
+function finish(){
+let text="";
+document.querySelectorAll(".card").forEach(c=>{
+let q=parseInt(c.querySelector(".qty").innerText);
+if(q>0){
+text+=c.children[1].innerText+" x"+q+"\n";
+}
+});
+document.getElementById("summary").innerText=text+"\nTotal: "+document.getElementById("total").innerText;
+show("final");
+}
+</script>
+
+</body>
+</html>
